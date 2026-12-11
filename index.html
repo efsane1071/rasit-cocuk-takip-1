@@ -1,69 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#101820">
-    <title>Raşit Çocuk Takip</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>Raşit Çocuk Takip</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+#harita { height: 55vh; min-height: 320px; border-radius: 16px; }
+.harita-kart { background:#fff; padding:14px; border-radius:18px; margin:14px; }
+</style>
 </head>
 <body>
-
 <header>
-    <h1>RAŞİT ÇOCUK TAKİP</h1>
-    <p>Güvenli konum paylaşımı</p>
+<h1>RAŞİT ÇOCUK TAKİP</h1>
+<p>Güvenli aile konum paylaşımı</p>
 </header>
-
 <main>
-    <section class="durum-karti">
-        <h2>Hesap işlemleri</h2>
+<section class="durum-karti">
+<h2>Hesap işlemleri</h2>
+<label for="rol">Hesap türü</label>
+<select id="rol">
+<option value="ebeveyn">Ebeveyn</option>
+<option value="cocuk">Çocuk</option>
+</select>
+<label for="eposta">E-posta adresi</label>
+<input id="eposta" type="email" placeholder="E-posta adresiniz">
+<label for="sifre">Şifre</label>
+<input id="sifre" type="password" placeholder="Şifreniz">
+<button id="kayitBtn">Hesap oluştur</button>
+<button id="girisBtn">Giriş yap</button>
+<button id="cikisBtn">Çıkış yap</button>
+<p id="hesapDurumu">Henüz giriş yapılmadı.</p>
+</section>
 
-        <label for="rol">Hesap türü</label>
-        <select id="rol">
-            <option value="ebeveyn">Ebeveyn</option>
-            <option value="cocuk">Çocuk</option>
-        </select>
+<section class="durum-karti">
+<h2>Aile eşleştirme</h2>
+<button id="kodOlusturBtn">Ebeveyn eşleştirme kodu oluştur</button>
+<p id="eslestirmeKodu">Henüz kod oluşturulmadı.</p>
+<label for="ebeveynKodu">Çocuk UID / Ebeveyn kodu</label>
+<input id="ebeveynKodu" type="text" placeholder="Eşleştirme kodunu girin">
+<button id="eslesBtn">Ebeveynle eşleş</button>
+<p id="eslesmeDurumu">Henüz eşleşme yapılmadı.</p>
+</section>
 
-        <label for="eposta">E-posta adresi</label>
-        <input id="eposta" type="email" placeholder="E-posta adresiniz">
+<section class="konum-karti">
+<h2>Konum paylaşımı</h2>
+<p id="konumDurumu">Henüz konum paylaşılmadı.</p>
+<button id="konumBaslatBtn">Konum paylaşımını başlat</button>
+<button id="konumDurdurBtn">Konum paylaşımını durdur</button>
+<p id="paylasimBilgisi">Konum paylaşımı kapalı.</p>
+</section>
 
-        <label for="sifre">Şifre</label>
-        <input id="sifre" type="password" placeholder="Şifreniz">
-
-        <button id="kayitBtn">Hesap oluştur</button>
-        <button id="girisBtn">Giriş yap</button>
-        <button id="cikisBtn">Çıkış yap</button>
-
-        <p id="hesapDurumu">Henüz giriş yapılmadı.</p>
-    </section>
-
-    <section class="durum-karti">
-        <h2>Aile eşleştirme</h2>
-
-        <button id="kodOlusturBtn">Ebeveyn eşleştirme kodu oluştur</button>
-
-        <p id="eslestirmeKodu">Henüz kod oluşturulmadı.</p>
-
-        <label for="ebeveynKodu">Ebeveyn kodu</label>
-        <input id="ebeveynKodu" type="text" placeholder="Eşleştirme kodunu girin">
-
-        <button id="eslesBtn">Ebeveynle eşleş</button>
-
-        <p id="eslesmeDurumu">Henüz eşleşme yapılmadı.</p>
-    </section>
-
-    <section class="konum-karti">
-        <h2>Konum bilgisi</h2>
-        <p id="konumDurumu">Henüz konum paylaşılmadı.</p>
-
-        <button id="konumBaslatBtn">Konum paylaşımını başlat</button>
-        <button id="konumDurdurBtn">Konum paylaşımını durdur</button>
-
-        <p id="paylasimBilgisi">Konum paylaşımı kapalı.</p>
-    </section>
+<section class="harita-kart">
+<h2>Canlı konum haritası</h2>
+<div id="harita"></div>
+<p id="haritaDurumu">Çocuk konumu bekleniyor...</p>
+</section>
 </main>
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
