@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101820">
+    <title>Raşit Çocuk Takip</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>RAŞİT ÇOCUK TAKİP</h1>
+    <p>Güvenli konum paylaşımı</p>
+</header>
+
+<main>
+    <section class="durum-karti">
+        <h2>Hesap işlemleri</h2>
+
+        <label for="rol">Hesap türü</label>
+        <select id="rol">
+            <option value="ebeveyn">Ebeveyn</option>
+            <option value="cocuk">Çocuk</option>
+        </select>
+
+        <label for="eposta">E-posta adresi</label>
+        <input id="eposta" type="email" placeholder="E-posta adresiniz">
+
+        <label for="sifre">Şifre</label>
+        <input id="sifre" type="password" placeholder="Şifreniz">
+
+        <button id="kayitBtn">Hesap oluştur</button>
+        <button id="girisBtn">Giriş yap</button>
+        <button id="cikisBtn">Çıkış yap</button>
+
+        <p id="hesapDurumu">Henüz giriş yapılmadı.</p>
+    </section>
+
+    <section class="durum-karti">
+        <h2>Aile eşleştirme</h2>
+
+        <button id="kodOlusturBtn">Ebeveyn eşleştirme kodu oluştur</button>
+
+        <p id="eslestirmeKodu">Henüz kod oluşturulmadı.</p>
+
+        <label for="ebeveynKodu">Ebeveyn kodu</label>
+        <input id="ebeveynKodu" type="text" placeholder="Eşleştirme kodunu girin">
+
+        <button id="eslesBtn">Ebeveynle eşleş</button>
+
+        <p id="eslesmeDurumu">Henüz eşleşme yapılmadı.</p>
+    </section>
+
+    <section class="konum-karti">
+        <h2>Konum bilgisi</h2>
+        <p id="konumDurumu">Henüz konum paylaşılmadı.</p>
+    </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
